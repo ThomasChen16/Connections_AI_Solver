@@ -1,2 +1,8 @@
-sentence-transformers>=3.0,<6
-numpy>=1.26
+
+sentence-transformers
+scikit-learn
+numpy
+pandas
+streamlit
+matplotlib
+datasets
