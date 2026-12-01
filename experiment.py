@@ -67,7 +67,7 @@ def run_puzzle(puzzle, model, model_name):
     
     # Evaluate constraint-based predictions
     constraint_correct_count = evaluate_groups(best_groups, correct_groups, words)
-    
+        
     # Store greedy results
     results.append({
         "puzzle_id": puzzle["id"],

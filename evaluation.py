@@ -13,9 +13,9 @@ def evaluate_groups(predicted_groups, correct_groups, words):
             words[i] for i in group
         )
     
-    # Count the number of correctly predicted groups
-    if predicted_words in actual_groups:
-        correct_count += 1
+        # Count the number of correctly predicted groups
+        if predicted_words in actual_groups:
+            correct_count += 1
     
     return correct_count
     
