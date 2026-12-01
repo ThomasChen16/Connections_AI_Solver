@@ -6,6 +6,7 @@ from solvers.constraint_solver import solve
 from solvers.scoring import group_score
 from models.minilm import load_model_minilm
 from models.qwen3 import load_model_qwen3
+from models.similarity import similarity_matrix
 
 
 # Example words datasets for the puzzle
@@ -71,17 +72,6 @@ WORDS_SAMPLE8 = [
     "torpid", "lethargic", "languid", "sluggish",
 ]
 
-
-def similarity_matrix(words: list[str], model) -> np.ndarray:
-    # Normalized embeddings to 16x16 matrix
-    embeddings = model.encode(words, normalize_embeddings=True)
-    
-    # Convert embeddings into an NumPy array
-    embeddings = np.asarray(embeddings)
-    
-    # Calculate the cosine similarity matrix by multiplying the embeddings with their transpose
-    return embeddings @ embeddings.T
-
 def main() -> None:
     samples = [
         ("Sample 5", WORDS_SAMPLE5),
@@ -103,6 +93,7 @@ def main() -> None:
         "Qwen3": load_model_qwen3()
     }
     for name, model in models.items():
+        # Generate the similarity matrix for the test words using the loaded model
         similarity = similarity_matrix(test_words, model)
     
         print(f"\n{name}:")

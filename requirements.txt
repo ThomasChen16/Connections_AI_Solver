@@ -6,3 +6,5 @@ pandas
 streamlit
 matplotlib
 datasets
+python-dotenv
+openai
