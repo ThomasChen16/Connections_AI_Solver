@@ -218,7 +218,7 @@ def main():
                 )
             
             # Save the results in a CSV file to avoid losing data if the program crashes
-            save_results(all_results, f'results/baseline_{len(dataset)}.csv')
+            save_results(all_results, f'results/cohension_02_{len(dataset)}.csv')
             
     print_summary(all_results)
     

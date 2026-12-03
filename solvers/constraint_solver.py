@@ -26,9 +26,14 @@ def generate_candidate_groups(words, similarity):
     return candidates
 
 # Recursive backtracking explores different possible groupings before decidng which combination is best
-def solve(remaining_words, similarity, memo=None):
+# score_cache: store previously calculated group scores
+# use_cache: allow us to enable or disable group score caching for performance comparisons
+def solve(remaining_words, similarity, memo=None, score_cache=None, use_cache=True):
     if memo is None:
         memo = {}
+    
+    if score_cache is None:
+        score_cache = {}
     
     # Check if the current set of remaining words has already been computed and stored in memo
     if remaining_words in memo:
@@ -57,13 +62,23 @@ def solve(remaining_words, similarity, memo=None):
             if word not in group
         )
 
-        # Pause the current fucntion call and start executing the new function call with the updated remaining words
-        remaining_score, remaining_groups = solve(remaining, similarity, memo)
+        # Pause the current function call and start executing the new function call with the updated remaining words
+        remaining_score, remaining_groups = solve(remaining, similarity, memo, score_cache, use_cache)
         
         # Calculate the total score for the current group and the remaining groups
-        total_score = (
-            group_score(group, similarity) + remaining_score
-        )
+        # Reuse the cached score for this group when available; otherwise calculate it.
+        # Both paths should produce the same result, provided the cache was created
+        # with the same similarity data.
+        if use_cache:
+            if group not in score_cache:
+                score_cache[group] = group_score(group, similarity)
+                
+            current_score = score_cache[group]
+        else:
+            current_score = group_score(group, similarity)
+            
+        total_score = current_score + remaining_score
+    
         
         # Update the best score and corresponding group as we backtrack
         # Compares the current total score with the best score found so far
