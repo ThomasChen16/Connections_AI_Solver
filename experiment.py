@@ -1,3 +1,4 @@
+# Collect accuracy, similarity score, and execultion times for each model and solver combination
 import json
 import csv
 import time
@@ -60,13 +61,13 @@ def run_puzzle(puzzle, model, model_name):
     start_time = time.perf_counter()
     
     # Run the constraint-based solver to find the best groups
-    best_score, best_groups = solve(remaining_words, similarity)
+    constraint_score, constraint_groups = solve(remaining_words, similarity)
     
     # Measure constraint-based solver time
     constraint_time = time.perf_counter() - start_time
     
     # Evaluate constraint-based predictions
-    constraint_correct_count = evaluate_groups(best_groups, correct_groups, words)
+    constraint_correct_count = evaluate_groups(constraint_groups, correct_groups, words)
         
     # Store greedy results
     results.append({
@@ -89,7 +90,7 @@ def run_puzzle(puzzle, model, model_name):
         "correct_groups": constraint_correct_count,
         "group_accuracy": constraint_correct_count / 4, # 4 groups in total
         "puzzle_solved": constraint_correct_count == 4, # Boolean if all 4 groups are correct
-        "similarity_score": float(best_score),
+        "similarity_score": float(constraint_score),
         "embedding_time": embedding_time,
         "solver_time": constraint_time   
     })
@@ -178,8 +179,8 @@ def main():
     # Load the dataset from puzzles.json
     dataset = load_dataset('data/puzzles.json')
     
-    # Start with five puzzles for testing
-    dataset = dataset[:5]
+    # Start with 100 puzzles for testing
+    dataset = dataset[:100]
     
     print(f"Testing {len(dataset)} puzzles")
     
@@ -217,7 +218,7 @@ def main():
                 )
             
             # Save the results in a CSV file to avoid losing data if the program crashes
-            save_results(all_results, 'results/experiment_results.csv')
+            save_results(all_results, f'results/baseline_{len(dataset)}.csv')
             
     print_summary(all_results)
     

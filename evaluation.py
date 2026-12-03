@@ -1,3 +1,4 @@
+# Compare predicted groups to correct groups and return the number of correctly predicted groups
 def evaluate_groups(predicted_groups, correct_groups, words):
     correct_count = 0
     
