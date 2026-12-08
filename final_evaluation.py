@@ -66,7 +66,9 @@ def evaluate_puzzle(
             remaining_words = tuple(range(len(words)))
 
             total_score, predicted_groups = solve(
-                remaining_words, similarity
+                remaining_words,
+                similarity,
+                use_cache=not is_baseline
             )
 
         solver_time = time.perf_counter() - start_time
