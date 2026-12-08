@@ -13,7 +13,7 @@ def similarity_matrix(words: list[str], model) -> np.ndarray:
 
 
 # Calculate each word's similarity z-scores relative to its other words
-def relative_similarity(similarity: np.darray) -> np.ndarray:
+def relative_similarity(similarity: np.ndarray) -> np.ndarray:
     # `similarity` is an n-by-n matrix, so n is its number of rows (words).
     n = similarity.shape[0]
     
