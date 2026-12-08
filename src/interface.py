@@ -205,5 +205,11 @@ if st.button("Run AI Solver", use_container_width=True):
         with metric_columns[1]:
             st.metric("Group Accuracy", f"{accuracy:.2f}%")
 
+                # Display correct answers
+        with st.expander("View Correct Answers"):
+            for group in selected_puzzle["groups"]:
+                st.write(f"**{group['category']}**")
+                st.write(", ".join(group["words"]))
+
     except Exception as e:
         st.error(f"An error occurred: {e}")
