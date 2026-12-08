@@ -4,6 +4,11 @@ import matplotlib.pyplot as plt
 # Load evaluation results
 df = pd.read_csv("results/instruct_evaluation.csv")
 
+# Rename Improved configuration to Tuned
+df["configuration"] = df["configuration"].replace({
+    "Improved": "Tuned"
+})
+
 print("Evaluation results loaded successfully!")
 print("Total records:", len(df))
 
@@ -89,3 +94,43 @@ plt.grid(axis="y")
 plt.tight_layout()
 plt.savefig("results/configuration_comparison.png", dpi=300)
 plt.close()
+
+# Calculate average runtime by model and solver
+runtime_comparison = (
+    df.groupby(["model", "solver"])[
+        ["embedding_time", "solver_time"]
+    ]
+    .mean()
+    .reset_index()
+)
+
+# Calculate total runtime
+runtime_comparison["total_runtime"] = (
+    runtime_comparison["embedding_time"]
+    + runtime_comparison["solver_time"]
+)
+
+# Create runtime comparison plot
+plt.figure(figsize=(12, 6))
+
+runtime_comparison["label"] = (
+    runtime_comparison["model"]
+    + " - "
+    + runtime_comparison["solver"]
+)
+
+plt.bar(
+    runtime_comparison["label"],
+    runtime_comparison["total_runtime"]
+)
+
+plt.title("Average Runtime by Model and Solver")
+plt.xlabel("Model and Solver")
+plt.ylabel("Average Runtime (seconds)")
+plt.xticks(rotation=35, ha="right")
+plt.grid(axis="y")
+plt.tight_layout()
+plt.savefig("results/runtime_comparison.png", dpi=300)
+plt.close()
+
+print("Runtime comparison graph saved!")
