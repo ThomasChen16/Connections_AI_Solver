@@ -1,8 +1,24 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
+
 # Load evaluation results
-df = pd.read_csv("results/instruct_evaluation.csv")
+final_df = pd.read_csv("results/final_evaluation.csv")
+instruct_df = pd.read_csv("results/instruct_evaluation.csv")
+
+# Keep only MiniLM from the final evaluation
+final_df = final_df[final_df["model"] == "MiniLM"]
+
+# Keep only Qwen3-Instruct from the instruct evaluation
+instruct_df = instruct_df[instruct_df["model"] == "Qwen3-Instruct"]
+
+# Combine the results
+df = pd.concat([final_df, instruct_df], ignore_index=True)
+
+# Rename Qwen3-Instruct to Qwen3
+df["model"] = df["model"].replace({
+    "Qwen3-Instruct": "Qwen3"
+})
 
 # Rename Improved configuration to Tuned
 df["configuration"] = df["configuration"].replace({
@@ -58,7 +74,7 @@ for (model, solver), data in puzzle_accuracy.groupby(["model", "solver"]):
 
 plt.title("Puzzle Accuracy by Model and Solver")
 plt.xlabel("Configuration")
-plt.ylabel("Puzzle Accuracy (%)")
+plt.ylabel("Puzzle Accuracy")
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
@@ -87,7 +103,7 @@ comparison.pivot(
 
 plt.title("Baseline vs. Tuned Configuration")
 plt.xlabel("Model and Solver")
-plt.ylabel("Group Accuracy (%)")
+plt.ylabel("Group Accuracy")
 plt.xticks(rotation=35, ha="right")
 plt.legend(title="Configuration")
 plt.grid(axis="y")
@@ -134,3 +150,4 @@ plt.savefig("results/runtime_comparison.png", dpi=300)
 plt.close()
 
 print("Runtime comparison graph saved!")
+print("Models included:", df["model"].unique())
