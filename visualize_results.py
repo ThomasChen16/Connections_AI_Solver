@@ -27,7 +27,7 @@ for (model, solver), data in group_accuracy.groupby(["model", "solver"]):
 
 plt.title("Group Accuracy by Model and Solver")
 plt.xlabel("Configuration")
-plt.ylabel("Group Accuracy (%)")
+plt.ylabel("Group Accuracy")
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
@@ -80,7 +80,7 @@ comparison.pivot(
     values="group_accuracy"
 ).plot(kind="bar", figsize=(12, 6))
 
-plt.title("Baseline vs. Improved Configuration")
+plt.title("Baseline vs. Tuned Configuration")
 plt.xlabel("Model and Solver")
 plt.ylabel("Group Accuracy (%)")
 plt.xticks(rotation=35, ha="right")
